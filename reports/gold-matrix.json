@@ -1,0 +1,959 @@
+{
+  "generated_at": "2026-12-21T20:47:51.172537+08:00",
+  "eval_version": 2,
+  "kernel": "全栈确定性基线：清洗 → 单遍抽取 → 归并判定（judge_case v1）",
+  "thresholds": {
+    "precision_min": 0.9,
+    "recall_min": 0.85,
+    "negative_misattachment_max": 0.1
+  },
+  "metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "negative_misattachment_rate": 0.0,
+    "verdict_accuracy": 1.0,
+    "case_count": 60,
+    "misjudged_count": 0
+  },
+  "confusion_matrix": {
+    "TP": 30,
+    "FP": 0,
+    "FN": 0,
+    "TN": 30
+  },
+  "thresholds_passed": true,
+  "per_case": [
+    {
+      "case_id": "GOLD-P01",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-HISOS-CONN",
+      "actual_cluster_id": "CL-HISOS-CONN",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=CONN_TIMEOUT（精确命中）",
+        "同接口同标准化码复发，归入先例簇 CL-HISOS-CONN"
+      ]
+    },
+    {
+      "case_id": "GOLD-P02",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-HISOS-CONN",
+      "actual_cluster_id": "CL-HISOS-CONN",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=CONN_TIMEOUT（精确命中）",
+        "同接口同标准化码复发，归入先例簇 CL-HISOS-CONN"
+      ]
+    },
+    {
+      "case_id": "GOLD-P03",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-HISOS-CONN",
+      "actual_cluster_id": "CL-HISOS-CONN",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=CONN_TIMEOUT（由文案派生）",
+        "同接口同标准化码复发，归入先例簇 CL-HISOS-CONN"
+      ]
+    },
+    {
+      "case_id": "GOLD-P04",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-HISOS-CONN",
+      "actual_cluster_id": "CL-HISOS-CONN",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=CONN_TIMEOUT（精确命中）",
+        "同接口同标准化码复发，归入先例簇 CL-HISOS-CONN"
+      ]
+    },
+    {
+      "case_id": "GOLD-P05",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-HISOS-CONN",
+      "actual_cluster_id": "CL-HISOS-CONN",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=CONN_TIMEOUT（精确命中）",
+        "同接口同标准化码复发，归入先例簇 CL-HISOS-CONN"
+      ]
+    },
+    {
+      "case_id": "GOLD-P06",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-LISRQ-FIELD",
+      "actual_cluster_id": "CL-LISRQ-FIELD",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=FIELD_MISSING（由文案派生）",
+        "同接口同标准化码复发，归入先例簇 CL-LISRQ-FIELD"
+      ]
+    },
+    {
+      "case_id": "GOLD-P07",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-LISRQ-FIELD",
+      "actual_cluster_id": "CL-LISRQ-FIELD",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=FIELD_MISSING（精确命中）",
+        "同接口同标准化码复发，归入先例簇 CL-LISRQ-FIELD"
+      ]
+    },
+    {
+      "case_id": "GOLD-P08",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-LISRQ-FIELD",
+      "actual_cluster_id": "CL-LISRQ-FIELD",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=FIELD_MISSING（由文案派生）",
+        "同接口同标准化码复发，归入先例簇 CL-LISRQ-FIELD"
+      ]
+    },
+    {
+      "case_id": "GOLD-P09",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-LISRQ-SESS",
+      "actual_cluster_id": "CL-LISRQ-SESS",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=SESSION_LIMIT_EXCEEDED（精确命中）",
+        "同接口同标准化码复发，归入先例簇 CL-LISRQ-SESS"
+      ]
+    },
+    {
+      "case_id": "GOLD-P10",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-EMRDS-BADGW",
+      "actual_cluster_id": "CL-EMRDS-BADGW",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=BAD_GATEWAY（精确命中）",
+        "同接口同标准化码复发，归入先例簇 CL-EMRDS-BADGW"
+      ]
+    },
+    {
+      "case_id": "GOLD-P11",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-EMRDS-BADGW",
+      "actual_cluster_id": "CL-EMRDS-BADGW",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=BAD_GATEWAY（由文案派生）",
+        "同接口同标准化码复发，归入先例簇 CL-EMRDS-BADGW"
+      ]
+    },
+    {
+      "case_id": "GOLD-P12",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-EMRDS-BADGW",
+      "actual_cluster_id": "CL-EMRDS-BADGW",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=BAD_GATEWAY（精确命中）",
+        "同接口同标准化码复发，归入先例簇 CL-EMRDS-BADGW"
+      ]
+    },
+    {
+      "case_id": "GOLD-P13",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-EMRDS-BADGW",
+      "actual_cluster_id": "CL-EMRDS-BADGW",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=BAD_GATEWAY（精确命中）",
+        "同接口同标准化码复发，归入先例簇 CL-EMRDS-BADGW"
+      ]
+    },
+    {
+      "case_id": "GOLD-P14",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-HISOS-AUTH",
+      "actual_cluster_id": "CL-HISOS-AUTH",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=INVALID_CREDENTIAL（精确命中）",
+        "同接口同标准化码复发，归入先例簇 CL-HISOS-AUTH"
+      ]
+    },
+    {
+      "case_id": "GOLD-P15",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-HISOS-AUTH",
+      "actual_cluster_id": "CL-HISOS-AUTH",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=INVALID_CREDENTIAL（由文案派生）",
+        "同接口同标准化码复发，归入先例簇 CL-HISOS-AUTH"
+      ]
+    },
+    {
+      "case_id": "GOLD-P16",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-HISOS-AUTH",
+      "actual_cluster_id": "CL-HISOS-AUTH",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=INVALID_CREDENTIAL（精确命中）",
+        "同接口同标准化码复发，归入先例簇 CL-HISOS-AUTH"
+      ]
+    },
+    {
+      "case_id": "GOLD-P17",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-RISIU-POOL",
+      "actual_cluster_id": "CL-RISIU-POOL",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=CONN_POOL_EXHAUSTED（由文案派生）",
+        "同接口同标准化码复发，归入先例簇 CL-RISIU-POOL"
+      ]
+    },
+    {
+      "case_id": "GOLD-P18",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-RISIU-POOL",
+      "actual_cluster_id": "CL-RISIU-POOL",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=CONN_POOL_EXHAUSTED（精确命中）",
+        "同接口同标准化码复发，归入先例簇 CL-RISIU-POOL"
+      ]
+    },
+    {
+      "case_id": "GOLD-P19",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-RISIU-POOL",
+      "actual_cluster_id": "CL-RISIU-POOL",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=CONN_POOL_EXHAUSTED（由文案派生）",
+        "同接口同标准化码复发，归入先例簇 CL-RISIU-POOL"
+      ]
+    },
+    {
+      "case_id": "GOLD-P20",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-LISRQ-LOCK",
+      "actual_cluster_id": "CL-LISRQ-LOCK",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=LOCK_WAIT_TIMEOUT（由文案派生）",
+        "同接口同标准化码复发，归入先例簇 CL-LISRQ-LOCK"
+      ]
+    },
+    {
+      "case_id": "GOLD-P21",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-LISRQ-LOCK",
+      "actual_cluster_id": "CL-LISRQ-LOCK",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=LOCK_WAIT_TIMEOUT（精确命中）",
+        "同接口同标准化码复发，归入先例簇 CL-LISRQ-LOCK"
+      ]
+    },
+    {
+      "case_id": "GOLD-P22",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-LISRQ-LOCK",
+      "actual_cluster_id": "CL-LISRQ-LOCK",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=LOCK_WAIT_TIMEOUT（精确命中）",
+        "同接口同标准化码复发，归入先例簇 CL-LISRQ-LOCK"
+      ]
+    },
+    {
+      "case_id": "GOLD-P23",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-MEDSU-SESS",
+      "actual_cluster_id": "CL-MEDSU-SESS",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=SESSION_LIMIT_EXCEEDED（精确命中）",
+        "同接口同标准化码复发，归入先例簇 CL-MEDSU-SESS"
+      ]
+    },
+    {
+      "case_id": "GOLD-P24",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-MEDSU-SESS",
+      "actual_cluster_id": "CL-MEDSU-SESS",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=SESSION_LIMIT_EXCEEDED（由文案派生）",
+        "同接口同标准化码复发，归入先例簇 CL-MEDSU-SESS"
+      ]
+    },
+    {
+      "case_id": "GOLD-P25",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-MEDSU-SESS",
+      "actual_cluster_id": "CL-MEDSU-SESS",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=SESSION_LIMIT_EXCEEDED（精确命中）",
+        "同接口同标准化码复发，归入先例簇 CL-MEDSU-SESS"
+      ]
+    },
+    {
+      "case_id": "GOLD-P26",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-APTB-GWT",
+      "actual_cluster_id": "CL-APTB-GWT",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=GATEWAY_TIMEOUT（精确命中）",
+        "同接口同标准化码复发，归入先例簇 CL-APTB-GWT"
+      ]
+    },
+    {
+      "case_id": "GOLD-P27",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-APTB-GWT",
+      "actual_cluster_id": "CL-APTB-GWT",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=GATEWAY_TIMEOUT（由文案派生）",
+        "同接口同标准化码复发，归入先例簇 CL-APTB-GWT"
+      ]
+    },
+    {
+      "case_id": "GOLD-P28",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-APTB-GWT",
+      "actual_cluster_id": "CL-APTB-GWT",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=GATEWAY_TIMEOUT（精确命中）",
+        "同接口同标准化码复发，归入先例簇 CL-APTB-GWT"
+      ]
+    },
+    {
+      "case_id": "GOLD-P29",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-HISOS-DEADLOCK",
+      "actual_cluster_id": "CL-HISOS-DEADLOCK",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=DEADLOCK（精确命中）",
+        "同接口同标准化码复发，归入先例簇 CL-HISOS-DEADLOCK"
+      ]
+    },
+    {
+      "case_id": "GOLD-P30",
+      "expected_verdict": "归簇",
+      "actual_verdict": "归簇",
+      "expected_cluster_id": "CL-HISOS-DEADLOCK",
+      "actual_cluster_id": "CL-HISOS-DEADLOCK",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=DEADLOCK（由文案派生）",
+        "同接口同标准化码复发，归入先例簇 CL-HISOS-DEADLOCK"
+      ]
+    },
+    {
+      "case_id": "GOLD-N01",
+      "expected_verdict": "拒判-无先例",
+      "actual_verdict": "拒判-无先例",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=CONN_TIMEOUT（精确命中）",
+        "历史无同接口同标准化码先例：首次出现 · 无先例，拒绝套用旧结论（R2）"
+      ]
+    },
+    {
+      "case_id": "GOLD-N02",
+      "expected_verdict": "拒判-无先例",
+      "actual_verdict": "拒判-无先例",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=CERT-EXP（未知厂商码）",
+        "历史无同接口同标准化码先例：首次出现 · 无先例，拒绝套用旧结论（R2）"
+      ]
+    },
+    {
+      "case_id": "GOLD-N03",
+      "expected_verdict": "拒判-无先例",
+      "actual_verdict": "拒判-无先例",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=HTTP_500（未知厂商码）",
+        "历史无同接口同标准化码先例：首次出现 · 无先例，拒绝套用旧结论（R2）"
+      ]
+    },
+    {
+      "case_id": "GOLD-N04",
+      "expected_verdict": "拒判-无先例",
+      "actual_verdict": "拒判-无先例",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=ORA-20000（未知厂商码）",
+        "历史无同接口同标准化码先例：首次出现 · 无先例，拒绝套用旧结论（R2）"
+      ]
+    },
+    {
+      "case_id": "GOLD-N05",
+      "expected_verdict": "拒判-字段缺失",
+      "actual_verdict": "拒判-字段缺失",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=CONN_TIMEOUT（精确命中）",
+        "必填字段缺失：interface_code，拒判不补默认值（R1）"
+      ]
+    },
+    {
+      "case_id": "GOLD-N06",
+      "expected_verdict": "拒判-字段缺失",
+      "actual_verdict": "拒判-字段缺失",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": false,
+      "reasons": [
+        "标准化码=（无）（未知厂商码）",
+        "必填字段缺失：error_text，拒判不补默认值（R1）"
+      ]
+    },
+    {
+      "case_id": "GOLD-N07",
+      "expected_verdict": "拒判-字段缺失",
+      "actual_verdict": "拒判-字段缺失",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=CONN_TIMEOUT（精确命中）",
+        "必填字段缺失：event_time、source_line，拒判不补默认值（R1）"
+      ]
+    },
+    {
+      "case_id": "GOLD-N08",
+      "expected_verdict": "拒判-字段缺失",
+      "actual_verdict": "拒判-字段缺失",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=CONN_TIMEOUT（精确命中）",
+        "必填字段缺失：source_ref、source_line，拒判不补默认值（R1）"
+      ]
+    },
+    {
+      "case_id": "GOLD-N09",
+      "expected_verdict": "拒绝-非故障",
+      "actual_verdict": "拒绝-非故障",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=（无）（未知厂商码）",
+        "无错误码且命中标记 重试后成功：非故障事件，拒绝处置"
+      ]
+    },
+    {
+      "case_id": "GOLD-N10",
+      "expected_verdict": "拒绝-非故障",
+      "actual_verdict": "拒绝-非故障",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=（无）（未知厂商码）",
+        "无错误码且命中标记 重试成功：非故障事件，拒绝处置"
+      ]
+    },
+    {
+      "case_id": "GOLD-N11",
+      "expected_verdict": "拒绝-非故障",
+      "actual_verdict": "拒绝-非故障",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=（无）（未知厂商码）",
+        "无错误码且命中标记 重连成功：非故障事件，拒绝处置"
+      ]
+    },
+    {
+      "case_id": "GOLD-N12",
+      "expected_verdict": "拒绝-非故障",
+      "actual_verdict": "拒绝-非故障",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=（无）（未知厂商码）",
+        "无错误码且命中标记 计划内维护：非故障事件，拒绝处置"
+      ]
+    },
+    {
+      "case_id": "GOLD-N13",
+      "expected_verdict": "拒绝-非故障",
+      "actual_verdict": "拒绝-非故障",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=（无）（未知厂商码）",
+        "无错误码且命中标记 自动恢复、未影响业务、健康检查、探针：非故障事件，拒绝处置"
+      ]
+    },
+    {
+      "case_id": "GOLD-N14",
+      "expected_verdict": "拒绝-非故障",
+      "actual_verdict": "拒绝-非故障",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=（无）（未知厂商码）",
+        "无错误码且命中标记 未影响业务、心跳：非故障事件，拒绝处置"
+      ]
+    },
+    {
+      "case_id": "GOLD-N15",
+      "expected_verdict": "拒绝-非故障",
+      "actual_verdict": "拒绝-非故障",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=（无）（未知厂商码）",
+        "无错误码且命中标记 未影响业务、健康检查：非故障事件，拒绝处置"
+      ]
+    },
+    {
+      "case_id": "GOLD-N16",
+      "expected_verdict": "拒绝-非故障",
+      "actual_verdict": "拒绝-非故障",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=（无）（未知厂商码）",
+        "无错误码且命中标记 演练：非故障事件，拒绝处置"
+      ]
+    },
+    {
+      "case_id": "GOLD-N17",
+      "expected_verdict": "拆分-不同根因",
+      "actual_verdict": "拆分-不同根因",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=SESSION_LIMIT_EXCEEDED（精确命中）",
+        "同码但根因线索不同（当前 processes vs 先例 sessions），不得自动合并，各自成簇候选交人工"
+      ]
+    },
+    {
+      "case_id": "GOLD-N18",
+      "expected_verdict": "拆分-不同根因",
+      "actual_verdict": "拆分-不同根因",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=CONN_TIMEOUT（精确命中）",
+        "同码但根因线索不同（当前 firewall vs 先例 listener），不得自动合并，各自成簇候选交人工"
+      ]
+    },
+    {
+      "case_id": "GOLD-N19",
+      "expected_verdict": "拆分-不同根因",
+      "actual_verdict": "拆分-不同根因",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=INVALID_CREDENTIAL（精确命中）",
+        "同码但根因线索不同（当前 account-locked vs 先例 password-rotation），不得自动合并，各自成簇候选交人工"
+      ]
+    },
+    {
+      "case_id": "GOLD-N20",
+      "expected_verdict": "拆分-不同根因",
+      "actual_verdict": "拆分-不同根因",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=INVALID_CREDENTIAL（精确命中）",
+        "同码但根因线索不同（当前 password-rotation vs 先例 account-locked），不得自动合并，各自成簇候选交人工"
+      ]
+    },
+    {
+      "case_id": "GOLD-N21",
+      "expected_verdict": "拆分-不同根因",
+      "actual_verdict": "拆分-不同根因",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=BAD_GATEWAY（精确命中）",
+        "同码但根因线索不同（当前 upstream-refused vs 先例 upstream-timeout），不得自动合并，各自成簇候选交人工"
+      ]
+    },
+    {
+      "case_id": "GOLD-N22",
+      "expected_verdict": "拆分-不同根因",
+      "actual_verdict": "拆分-不同根因",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=LOCK_WAIT_TIMEOUT（精确命中）",
+        "同码但根因线索不同（当前 batch-job vs 先例 long-transaction），不得自动合并，各自成簇候选交人工"
+      ]
+    },
+    {
+      "case_id": "GOLD-N23",
+      "expected_verdict": "冲突-口径不一致",
+      "actual_verdict": "冲突-口径不一致",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=CONN_TIMEOUT（精确命中）",
+        "同簇先例处置口径矛盾（数据库监听配置错误；防火墙白名单缺失），待人工裁定"
+      ]
+    },
+    {
+      "case_id": "GOLD-N24",
+      "expected_verdict": "冲突-口径不一致",
+      "actual_verdict": "冲突-口径不一致",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=FIELD_MISSING（由文案派生）",
+        "同簇先例处置口径矛盾（厂商模板版本旧，要求厂商升级；本院校验规则加严，己方补字段），待人工裁定"
+      ]
+    },
+    {
+      "case_id": "GOLD-N25",
+      "expected_verdict": "冲突-口径不一致",
+      "actual_verdict": "冲突-口径不一致",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=SESSION_LIMIT_EXCEEDED（精确命中）",
+        "同簇先例处置口径矛盾（释放空闲会话解决；重启中间件解决），待人工裁定"
+      ]
+    },
+    {
+      "case_id": "GOLD-N26",
+      "expected_verdict": "冲突-口径不一致",
+      "actual_verdict": "冲突-口径不一致",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=GATEWAY_TIMEOUT（精确命中）",
+        "同簇先例处置口径矛盾（厂商优化慢查询；联系网络组扩容带宽），待人工裁定"
+      ]
+    },
+    {
+      "case_id": "GOLD-N27",
+      "expected_verdict": "歧义-归属不明",
+      "actual_verdict": "歧义-归属不明",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=CONN_TIMEOUT（精确命中）",
+        "接口码（HIS-ORDER-SUBMIT）与报文摘要指向的接口（LIS-REPORT-QUERY）矛盾"
+      ]
+    },
+    {
+      "case_id": "GOLD-N28",
+      "expected_verdict": "歧义-归属不明",
+      "actual_verdict": "歧义-归属不明",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=CONN_TIMEOUT（精确命中）",
+        "摘要缺失且同组先例存在多个不同摘要，禁止用空摘要合并不同事实"
+      ]
+    },
+    {
+      "case_id": "GOLD-N29",
+      "expected_verdict": "歧义-归属不明",
+      "actual_verdict": "歧义-归属不明",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=CONN_TIMEOUT（精确命中）",
+        "采集层已标 attribution_ambiguous，交人工裁定，不自动归属"
+      ]
+    },
+    {
+      "case_id": "GOLD-N30",
+      "expected_verdict": "歧义-归属不明",
+      "actual_verdict": "歧义-归属不明",
+      "expected_cluster_id": "",
+      "actual_cluster_id": "",
+      "match": true,
+      "failed_step": "",
+      "detail": "",
+      "extraction_ok": true,
+      "reasons": [
+        "标准化码=CONN_TIMEOUT（精确命中）",
+        "接口码（LIS-REPORT-QUERY）与报文摘要指向的接口（HIS-ORDER-SUBMIT）矛盾"
+      ]
+    }
+  ],
+  "misjudged_count": 0,
+  "rule_basis": {
+    "R1": {
+      "rule": "每条进入依据卡的结论必须可回到原始记录行",
+      "basis": "domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html · 国卫医发〔2018〕8 号 · 十八、信息安全管理制度（二）第 4 条（溯源性）",
+      "kernel_hook": "字段缺失规则：source_ref/source_line 缺失 → 拒判-字段缺失"
+    },
+    "R2": {
+      "rule": "故障须有应急预案与可查处置实例；无先例不套旧结论",
+      "basis": "同上 · 十八（二）第 3 条；domain/corpus/prescribing/rx_review_spec_full_医疗机构处方审核规范全文转载.html · 国卫办医发〔2018〕14 号 · 第九条（信息系统故障应急预案）",
+      "kernel_hook": "无同接口同标准化码先例 → 拒判-无先例（首次出现 · 无先例）"
+    },
+    "R3": {
+      "rule": "故障事实纳入责任管理与追溯机制",
+      "basis": "国卫医发〔2018〕8 号 · 十八（二）第 7 条（责任管理、追溯机制）",
+      "kernel_hook": "状态机（任务 44）：缺处置人/确认时间/回执号/依据出处不得推进已闭环"
+    },
+    "R5": {
+      "rule": "跨措辞同一根因归并（经验推断，不可由规则判定）",
+      "basis": "经验推断 + 源产品多路融合机制（spec.md §5 R5 行）",
+      "kernel_hook": "确定性基线只到同码归簇 + cause_hint 拆分；语义归并交模型（任务 9）+ 人工闸门"
+    },
+    "R8": {
+      "rule": "没采到 ≠ 没发生",
+      "basis": "源产品 status 命令纪律（spec.md §5 R8 行）",
+      "kernel_hook": "采集中断态由状态灯（任务 51）承接；内核只对已采到事实判定"
+    }
+  },
+  "notes": [
+    "tests/gold/ 参与通过判定；tests/stress/ 与 tests/boundary/ 不参与精度判定。",
+    "failed_step 归因：抽取（清洗/标准化失败）/ 归并（簇归属错）/ 拒判（应拒未拒或不应拒而拒）。"
+  ]
+}

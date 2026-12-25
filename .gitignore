@@ -1,0 +1,33 @@
+# 运行时与本地环境
+.env
+venv/
+.venv/
+node_modules/
+target/
+dist/
+build/
+coverage/
+.next/
+data/
+logs/
+out/
+
+# Python 缓存与工具缓存
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.pyc
+*.pyo
+*.log
+*.tmp
+*.temp
+
+# round 元数据（不属于产品）
+score.json
+
+# Python 构建产物（pip install -e . 产生）
+*.egg-info/
+.benchmarks/
+
+# 注意：qrcode.jpg 必须保留（README「关注我们」区块引用），故不排除。

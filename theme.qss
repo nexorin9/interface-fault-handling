@@ -1,0 +1,818 @@
+/* ============================================================================
+ * 接口故障处置系统 · 桌面端样式表（模板）
+ * ----------------------------------------------------------------------------
+ * 本文件是「模板」不是最终样式：QSS 不支持 CSS 变量，所有令牌占位符
+ * （双花括号包住点号路径）由 src/ifh/ui/theme.py 在启动时从
+ * design-system/default/tokens.json 注入。
+ * 改配色只改 tokens.json，不改本文件。
+ *
+ * 硬约束：uis/UI_BASELINE.md
+ *   · 令牌先行 —— 除 0 / 1px / 100% 外，文件内不出现任何裸色值与裸字号；
+ *   · 七态齐备 —— 默认 / 悬停 / 按下 / 焦点可见 / 禁用 / 加载 / 空与错；
+ *   · 动效只三处 —— 按钮与勾选 120ms、行悬停 120ms、依据卡面板 240ms；
+ *   · 数值列等宽对齐 —— 等价于 Web 的 tabular-nums，Qt 侧用 QFont::FixedPitch
+ *     + QFont::PreferNoShaping（见 tokens.json → font.numeric.qt）。
+ *
+ * 动效不在本文件里做：Qt 的 QSS 不支持 transition 属性（本机 PySide6 会打印
+ * Unknown property），所以动效一律走代码内 QPropertyAnimation，时长从令牌取
+ * （theme.py::motion_plan）。
+ *
+ * 减少动效降级：Web 端等价写法是 prefers-reduced-motion: reduce；Qt 无该媒体查询，
+ * 降级由设置项「关闭动效」驱动 —— theme.py 的 motion_plan(enabled=False) 把所有
+ * 动效时长归 0，界面状态照常切换，只是不再有过渡动画。
+ * ========================================================================== */
+
+/* ---------------------------------------------------------------- 基础容器 */
+QWidget {
+    background-color: {{color.bg.canvas}};
+    color: {{color.text.primary}};
+    font-family: {{font.family.sans}};
+    font-size: {{font.size.base}};
+    font-weight: {{font.weight.regular}};
+}
+
+QMainWindow,
+QDialog {
+    background-color: {{color.bg.canvas}};
+}
+
+QWidget#centralWidget,
+QWidget#cardHost {
+    background-color: {{color.bg.canvas}};
+}
+
+/* 卡片 / 面板 / 竖向分隔 */
+QFrame#card,
+QFrame#panel {
+    background-color: {{color.bg.surface}};
+    border: 1px solid {{color.border.default}};
+    border-radius: {{radius.lg}};
+}
+
+QFrame#divider {
+    background-color: {{color.border.default}};
+    max-width: 1px;
+    border: none;
+}
+
+QFrame#statusStrip {
+    background-color: {{color.bg.surface_alt}};
+    border: 1px solid {{color.border.default}};
+    border-radius: {{radius.md}};
+}
+
+/* 降级黄条（模型不可达 · 已降级为精确错误码匹配） */
+QFrame#degradedBanner {
+    background-color: {{color.semantic.warning_soft}};
+    border: 1px solid {{color.semantic.warning}};
+    border-radius: {{radius.md}};
+}
+
+QFrame#errorBanner {
+    background-color: {{color.semantic.danger_soft}};
+    border: 1px solid {{color.semantic.danger}};
+    border-radius: {{radius.md}};
+}
+
+/* ------------------------------------------------------------------ 文本 */
+QLabel {
+    background: transparent;
+    color: {{color.text.primary}};
+    font-size: {{font.size.base}};
+}
+
+QLabel#pageTitle {
+    font-size: {{font.size.xl}};
+    font-weight: {{font.weight.semibold}};
+    color: {{color.text.primary}};
+}
+
+QLabel#sectionTitle {
+    font-size: {{font.size.lg}};
+    font-weight: {{font.weight.semibold}};
+}
+
+QLabel#muted,
+QLabel[variant="muted"] {
+    color: {{color.text.secondary}};
+    font-size: {{font.size.sm}};
+}
+
+QLabel[variant="caption"] {
+    color: {{color.text.muted}};
+    font-size: {{font.size.xs}};
+}
+
+/* 空态：给下一步动作，不是一句「暂无数据」 */
+QLabel[variant="empty"] {
+    color: {{color.text.secondary}};
+    font-size: {{font.size.base}};
+    padding: {{space.2}};
+}
+
+/* 错态：说明 + 重试入口 */
+QLabel[variant="error"] {
+    color: {{color.semantic.danger}};
+    font-size: {{font.size.base}};
+    padding: {{space.2}};
+}
+
+/* 表单字段下方就近错误提示 */
+QLabel[variant="fieldError"] {
+    color: {{color.semantic.danger}};
+    font-size: {{font.size.xs}};
+}
+
+/* 状态徽标：色 + 文字双编码（色盲用户不靠颜色单独读状态） */
+QLabel[variant="badgeSuccess"] {
+    background-color: {{color.semantic.success_soft}};
+    color: {{color.semantic.success}};
+    border-radius: {{radius.pill}};
+    padding: {{space.1}} {{space.2}};
+    font-size: {{font.size.xs}};
+    font-weight: {{font.weight.medium}};
+}
+
+QLabel[variant="badgeWarning"] {
+    background-color: {{color.semantic.warning_soft}};
+    color: {{color.semantic.warning}};
+    border-radius: {{radius.pill}};
+    padding: {{space.1}} {{space.2}};
+    font-size: {{font.size.xs}};
+    font-weight: {{font.weight.medium}};
+}
+
+QLabel[variant="badgeDanger"] {
+    background-color: {{color.semantic.danger_soft}};
+    color: {{color.semantic.danger}};
+    border-radius: {{radius.pill}};
+    padding: {{space.1}} {{space.2}};
+    font-size: {{font.size.xs}};
+    font-weight: {{font.weight.medium}};
+}
+
+QLabel[variant="badgeInfo"] {
+    background-color: {{color.semantic.info_soft}};
+    color: {{color.semantic.info}};
+    border-radius: {{radius.pill}};
+    padding: {{space.1}} {{space.2}};
+    font-size: {{font.size.xs}};
+    font-weight: {{font.weight.medium}};
+}
+
+/* ------------------------------------------------------------------ 按钮 */
+QPushButton {
+    background-color: {{color.bg.surface}};
+    color: {{color.text.primary}};
+    border: 1px solid {{color.border.strong}};
+    border-radius: {{radius.md}};
+    padding: {{space.1}} {{space.3}};
+    min-height: {{size.control}};
+    font-size: {{font.size.base}};
+    font-weight: {{font.weight.medium}};
+}
+
+QPushButton:hover {
+    background-color: {{color.state.hover}};
+    border-color: {{color.border.focus}};
+}
+
+QPushButton:pressed {
+    background-color: {{color.bg.surface_alt}};
+    border-color: {{color.border.focus}};
+}
+
+QPushButton:focus {
+    border: {{focus.ring_width}} solid {{color.state.focus_ring}};
+    padding: {{space.1}} {{space.3}};
+}
+
+QPushButton:disabled {
+    background-color: {{color.state.disabled_bg}};
+    color: {{color.state.disabled_fg}};
+    border-color: {{color.border.default}};
+}
+
+QPushButton[state="loading"] {
+    background-color: {{color.bg.surface_alt}};
+    color: {{color.text.secondary}};
+    border-color: {{color.border.default}};
+}
+
+/* 主按钮：每屏只允许一个 */
+QPushButton[variant="primary"] {
+    background-color: {{color.primary.strong}};
+    color: {{color.primary.on}};
+    border: 1px solid {{color.primary.strong}};
+}
+
+QPushButton[variant="primary"]:hover {
+    background-color: {{color.primary.base}};
+    border-color: {{color.primary.base}};
+}
+
+QPushButton[variant="primary"]:pressed {
+    background-color: {{color.primary.base}};
+    border-color: {{color.primary.base}};
+}
+
+QPushButton[variant="primary"]:disabled {
+    background-color: {{color.state.disabled_bg}};
+    color: {{color.state.disabled_fg}};
+    border-color: {{color.border.default}};
+}
+
+/* 次级按钮：无边框 */
+QPushButton[variant="ghost"] {
+    background: transparent;
+    border: 1px solid transparent;
+    color: {{color.text.secondary}};
+}
+
+QPushButton[variant="ghost"]:hover {
+    background-color: {{color.state.hover}};
+    color: {{color.text.primary}};
+}
+
+QPushButton[variant="ghost"]:focus {
+    border: {{focus.ring_width}} solid {{color.state.focus_ring}};
+}
+
+/* 破坏性动作（人工推翻结论、删除临时批次）二次确认 */
+QPushButton[variant="danger"] {
+    background-color: {{color.semantic.danger}};
+    color: {{color.text.inverse}};
+    border: 1px solid {{color.semantic.danger}};
+}
+
+QPushButton[variant="danger"]:hover {
+    background-color: {{color.semantic.danger}};
+    border-color: {{color.semantic.danger}};
+}
+
+QPushButton[variant="danger"]:disabled {
+    background-color: {{color.state.disabled_bg}};
+    color: {{color.state.disabled_fg}};
+    border-color: {{color.border.default}};
+}
+
+QToolButton {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: {{radius.sm}};
+    padding: {{space.1}};
+    icon-size: {{size.icon}};
+    color: {{color.text.secondary}};
+}
+
+QToolButton:hover {
+    background-color: {{color.state.hover}};
+}
+
+QToolButton:pressed {
+    background-color: {{color.bg.surface_alt}};
+}
+
+QToolButton:focus {
+    border: {{focus.ring_width}} solid {{color.state.focus_ring}};
+}
+
+QToolButton:disabled {
+    color: {{color.state.disabled_fg}};
+}
+
+/* ------------------------------------------------------------------ 表单 */
+QLineEdit {
+    background-color: {{color.bg.surface}};
+    color: {{color.text.primary}};
+    border: 1px solid {{color.border.default}};
+    border-radius: {{radius.md}};
+    padding: {{space.1}} {{space.2}};
+    min-height: {{size.control}};
+    font-size: {{font.size.base}};
+    selection-background-color: {{color.primary.soft}};
+    selection-color: {{color.text.primary}};
+}
+
+QLineEdit:hover {
+    border-color: {{color.border.strong}};
+}
+
+QLineEdit:focus {
+    border: {{focus.ring_width}} solid {{color.state.focus_ring}};
+}
+
+QLineEdit:disabled {
+    background-color: {{color.state.disabled_bg}};
+    color: {{color.state.disabled_fg}};
+}
+
+QLineEdit[state="error"] {
+    border: 1px solid {{color.semantic.danger}};
+}
+
+QLineEdit[state="loading"] {
+    color: {{color.text.muted}};
+}
+
+QTextEdit {
+    background-color: {{color.bg.surface}};
+    color: {{color.text.primary}};
+    border: 1px solid {{color.border.default}};
+    border-radius: {{radius.md}};
+    padding: {{space.2}};
+    font-size: {{font.size.base}};
+    selection-background-color: {{color.primary.soft}};
+    selection-color: {{color.text.primary}};
+}
+
+QTextEdit:focus {
+    border: {{focus.ring_width}} solid {{color.state.focus_ring}};
+}
+
+QTextEdit:disabled {
+    background-color: {{color.state.disabled_bg}};
+    color: {{color.state.disabled_fg}};
+}
+
+QComboBox {
+    background-color: {{color.bg.surface}};
+    color: {{color.text.primary}};
+    border: 1px solid {{color.border.default}};
+    border-radius: {{radius.md}};
+    padding: {{space.1}} {{space.2}};
+    min-height: {{size.control}};
+    font-size: {{font.size.base}};
+}
+
+QComboBox:hover {
+    border-color: {{color.border.strong}};
+}
+
+QComboBox:focus {
+    border: {{focus.ring_width}} solid {{color.state.focus_ring}};
+}
+
+QComboBox:disabled {
+    background-color: {{color.state.disabled_bg}};
+    color: {{color.state.disabled_fg}};
+}
+
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: {{size.icon_lg}};
+    border: none;
+}
+
+QComboBox QAbstractItemView {
+    background-color: {{color.bg.overlay}};
+    color: {{color.text.primary}};
+    border: 1px solid {{color.border.default}};
+    selection-background-color: {{color.state.selected}};
+    selection-color: {{color.text.primary}};
+    outline: none;
+}
+
+QCheckBox,
+QRadioButton {
+    color: {{color.text.primary}};
+    font-size: {{font.size.base}};
+    spacing: {{space.2}};
+    background: transparent;
+}
+
+QCheckBox:focus,
+QRadioButton:focus {
+    color: {{color.text.link}};
+}
+
+QCheckBox:disabled,
+QRadioButton:disabled {
+    color: {{color.state.disabled_fg}};
+}
+
+QCheckBox::indicator,
+QRadioButton::indicator {
+    width: {{size.icon}};
+    height: {{size.icon}};
+    border: 1px solid {{color.border.strong}};
+    background-color: {{color.bg.surface}};
+}
+
+QCheckBox::indicator {
+    border-radius: {{radius.sm}};
+}
+
+QRadioButton::indicator {
+    border-radius: {{radius.pill}};
+}
+
+QCheckBox::indicator:hover,
+QRadioButton::indicator:hover {
+    border-color: {{color.border.focus}};
+}
+
+QCheckBox::indicator:checked {
+    background-color: {{color.primary.strong}};
+    border-color: {{color.primary.strong}};
+}
+
+QRadioButton::indicator:checked {
+    background-color: {{color.primary.strong}};
+    border-color: {{color.primary.strong}};
+}
+
+QSpinBox {
+    background-color: {{color.bg.surface}};
+    color: {{color.text.primary}};
+    border: 1px solid {{color.border.default}};
+    border-radius: {{radius.md}};
+    padding: {{space.1}} {{space.2}};
+    min-height: {{size.control_sm}};
+    font-family: {{font.family.mono}};
+    font-size: {{font.size.sm}};
+}
+
+QSpinBox:focus {
+    border: {{focus.ring_width}} solid {{color.state.focus_ring}};
+}
+
+/* ------------------------------------------------------ 故障簇列表（主角） */
+QTableView {
+    background-color: {{color.bg.surface}};
+    alternate-background-color: {{color.bg.surface_alt}};
+    color: {{color.text.primary}};
+    border: 1px solid {{color.border.default}};
+    border-radius: {{radius.md}};
+    gridline-color: {{color.border.default}};
+    selection-background-color: {{color.state.selected}};
+    selection-color: {{color.text.primary}};
+    font-size: {{font.size.sm}};
+    outline: none;
+}
+
+/* 焦点可见（任务 52）：表格与列表获得键盘焦点时给焦点环，不只靠选中色 */
+QTableView:focus,
+QListView:focus {
+    border: {{focus.ring_width}} solid {{color.state.focus_ring}};
+}
+
+/* 骨架屏占位块（任务 52）：加载态用令牌灰，不用转圈 spinner */
+QFrame#skeletonBlock {
+    background-color: {{color.bg.surface_alt}};
+    border-radius: {{radius.sm}};
+}
+
+QTableView::item {
+    padding: {{space.1}} {{space.2}};
+    border: none;
+}
+
+QTableView::item:hover {
+    background-color: {{color.state.hover}};
+}
+
+QTableView::item:selected {
+    background-color: {{color.state.selected}};
+    color: {{color.text.primary}};
+}
+
+QTableView::item:disabled {
+    color: {{color.state.disabled_fg}};
+}
+
+/* 数值列右对齐 + 等宽数字由代码设置（QFont::FixedPitch），样式层只保证不换行 */
+QTableView QTableCornerButton::section {
+    background-color: {{color.bg.surface_alt}};
+    border: none;
+    border-right: 1px solid {{color.border.default}};
+    border-bottom: 1px solid {{color.border.default}};
+}
+
+QHeaderView {
+    background-color: {{color.bg.surface_alt}};
+    border: none;
+}
+
+QHeaderView::section {
+    background-color: {{color.bg.surface_alt}};
+    color: {{color.text.secondary}};
+    border: none;
+    border-right: 1px solid {{color.border.default}};
+    border-bottom: 1px solid {{color.border.default}};
+    padding: {{space.1}} {{space.2}};
+    min-height: {{size.header}};
+    font-size: {{font.size.xs}};
+    font-weight: {{font.weight.medium}};
+}
+
+QHeaderView::section:hover {
+    background-color: {{color.state.hover}};
+    color: {{color.text.primary}};
+}
+
+QHeaderView::section:checked {
+    background-color: {{color.state.selected}};
+    color: {{color.text.primary}};
+}
+
+QTableView QTableCornerButton {
+    background-color: {{color.bg.surface_alt}};
+}
+
+/* 左栏接口目录树 */
+QTreeView,
+QListView {
+    background-color: {{color.bg.surface}};
+    color: {{color.text.primary}};
+    border: 1px solid {{color.border.default}};
+    border-radius: {{radius.md}};
+    font-size: {{font.size.sm}};
+    outline: none;
+}
+
+QTreeView::item,
+QListView::item {
+    padding: {{space.1}} {{space.2}};
+    border: none;
+}
+
+QTreeView::item:hover,
+QListView::item:hover {
+    background-color: {{color.state.hover}};
+}
+
+QTreeView::item:selected,
+QListView::item:selected {
+    background-color: {{color.state.selected}};
+    color: {{color.text.primary}};
+}
+
+/* 右栏处置依据卡正文：等宽字体让报文摘要逐字对齐 */
+QTextBrowser {
+    background-color: {{color.bg.surface}};
+    color: {{color.text.primary}};
+    border: 1px solid {{color.border.default}};
+    border-radius: {{radius.md}};
+    padding: {{space.3}};
+    font-size: {{font.size.sm}};
+    selection-background-color: {{color.primary.soft}};
+    selection-color: {{color.text.primary}};
+}
+
+/* --------------------------------------------------------------- 容器件 */
+QTabWidget::pane {
+    border: 1px solid {{color.border.default}};
+    border-radius: {{radius.md}};
+    background-color: {{color.bg.surface}};
+    top: -1px;
+}
+
+QTabBar::tab {
+    background-color: {{color.bg.canvas}};
+    color: {{color.text.secondary}};
+    border: 1px solid {{color.border.default}};
+    border-bottom: none;
+    border-top-left-radius: {{radius.md}};
+    border-top-right-radius: {{radius.md}};
+    padding: {{space.1}} {{space.4}};
+    min-height: {{size.control}};
+    font-size: {{font.size.sm}};
+}
+
+QTabBar::tab:hover {
+    background-color: {{color.state.hover}};
+    color: {{color.text.primary}};
+}
+
+QTabBar::tab:selected {
+    background-color: {{color.bg.surface}};
+    color: {{color.text.primary}};
+    font-weight: {{font.weight.semibold}};
+}
+
+QTabBar::tab:focus {
+    border: {{focus.ring_width}} solid {{color.state.focus_ring}};
+}
+
+QTabBar::tab:disabled {
+    color: {{color.state.disabled_fg}};
+}
+
+QStatusBar {
+    background-color: {{color.bg.surface_alt}};
+    color: {{color.text.secondary}};
+    border-top: 1px solid {{color.border.default}};
+    font-size: {{font.size.xs}};
+}
+
+QToolBar {
+    background-color: {{color.bg.surface}};
+    border: none;
+    border-bottom: 1px solid {{color.border.default}};
+    spacing: {{space.2}};
+    padding: {{space.1}} {{space.2}};
+}
+
+QToolBar::separator {
+    background-color: {{color.border.default}};
+    width: 1px;
+    margin: {{space.1}} {{space.2}};
+}
+
+QMenu {
+    background-color: {{color.bg.overlay}};
+    color: {{color.text.primary}};
+    border: 1px solid {{color.border.default}};
+    border-radius: {{radius.md}};
+    padding: {{space.1}};
+}
+
+QMenu::item {
+    padding: {{space.1}} {{space.3}};
+    border-radius: {{radius.sm}};
+}
+
+QMenu::item:selected {
+    background-color: {{color.state.selected}};
+    color: {{color.text.primary}};
+}
+
+QMenu::item:disabled {
+    color: {{color.state.disabled_fg}};
+}
+
+QMenu::separator {
+    height: 1px;
+    background-color: {{color.border.default}};
+    margin: {{space.1}} 0;
+}
+
+QToolTip {
+    background-color: {{color.bg.overlay}};
+    color: {{color.text.primary}};
+    border: 1px solid {{color.border.default}};
+    border-radius: {{radius.sm}};
+    padding: {{space.1}} {{space.2}};
+    font-size: {{font.size.xs}};
+}
+
+QProgressBar {
+    background-color: {{color.bg.sunken}};
+    color: {{color.text.secondary}};
+    border: 1px solid {{color.border.default}};
+    border-radius: {{radius.pill}};
+    text-align: center;
+    min-height: {{size.control_sm}};
+    font-size: {{font.size.xs}};
+}
+
+QProgressBar::chunk {
+    background-color: {{color.primary.base}};
+    border-radius: {{radius.pill}};
+}
+
+QSplitter::handle {
+    background-color: {{color.border.default}};
+}
+
+QSplitter::handle:hover {
+    background-color: {{color.border.focus}};
+}
+
+QGroupBox {
+    border: 1px solid {{color.border.default}};
+    border-radius: {{radius.md}};
+    margin-top: {{space.3}};
+    padding-top: {{space.2}};
+    font-size: {{font.size.sm}};
+    color: {{color.text.secondary}};
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: {{space.2}};
+    padding: 0 {{space.1}};
+    color: {{color.text.secondary}};
+    font-weight: {{font.weight.medium}};
+}
+
+QScrollBar:vertical {
+    background: transparent;
+    width: {{size.icon_lg}};
+    margin: 0;
+}
+
+QScrollBar::handle:vertical {
+    background-color: {{color.border.strong}};
+    border-radius: {{radius.pill}};
+    min-height: {{size.row}};
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: {{color.text.muted}};
+}
+
+QScrollBar:horizontal {
+    background: transparent;
+    height: {{size.icon_lg}};
+    margin: 0;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: {{color.border.strong}};
+    border-radius: {{radius.pill}};
+    min-width: {{size.row}};
+}
+
+QScrollBar::handle:horizontal:hover {
+    background-color: {{color.text.muted}};
+}
+
+QScrollBar::add-line,
+QScrollBar::sub-line {
+    height: 0;
+    width: 0;
+    border: none;
+    background: none;
+}
+
+QScrollBar::add-page,
+QScrollBar::sub-page {
+    background: transparent;
+}
+
+QMessageBox {
+    background-color: {{color.bg.surface}};
+}
+
+QMessageBox QLabel {
+    color: {{color.text.primary}};
+    font-size: {{font.size.base}};
+}
+
+/* ------------------------------------------------- 依据卡正文与滚动容器 */
+QLabel#conclusionText {
+    color: {{color.text.primary}};
+    font-size: {{font.size.base}};
+    line-height: {{font.line_height.base}};
+}
+
+QScrollArea {
+    background: transparent;
+    border: none;
+}
+
+QScrollArea > QWidget > QWidget {
+    background: transparent;
+}
+
+QWidget#evidenceContainer,
+QWidget#stateOverlay,
+QWidget#clusterStack,
+QWidget#clusterStack > QWidget {
+    background: transparent;
+}
+
+/* --------------------------------------------------- 交互态镜像（离屏渲染）
+ * 离屏渲染无法合成指针悬停 / 按下事件，状态画廊用动态属性复刻同样的
+ * 视觉处理。真实控件的 :hover / :pressed / :focus 规则同时存在，正常
+ * 运行时以真实指针状态为准，这里只保证「每一态都看得见、截图能留证」。
+ *
+ * 一律用 border 简写而不是 border-color：简写会把四边一起重置，
+ * 免得和 variant="ghost"（透明边框）的简写规则互相打架，只剩一条顶边有色。
+ */
+QPushButton[state="hover"] {
+    background-color: {{color.state.hover}};
+    border: 1px solid {{color.border.focus}};
+}
+
+QPushButton[state="pressed"] {
+    background-color: {{color.bg.surface_alt}};
+    border: 1px solid {{color.border.focus}};
+}
+
+QPushButton[state="focus"] {
+    border: {{focus.ring_width}} solid {{color.state.focus_ring}};
+}
+
+QLineEdit[state="focus"] {
+    border: {{focus.ring_width}} solid {{color.state.focus_ring}};
+}
+
+QPushButton[state="loading"] {
+    background-color: {{color.bg.surface_alt}};
+    color: {{color.text.secondary}};
+    border: 1px solid {{color.border.default}};
+}
+
+/* 工具栏里的占位与文字容器必须透明，否则会压出一条白块 */
+QToolBar QWidget {
+    background-color: transparent;
+}
+
+/* 依据卡里的元信息行（图标 + 文本）不占底色 */
+QWidget#metaRow {
+    background-color: transparent;
+}

@@ -1,0 +1,12 @@
+﻿日志时间,接口编码,调用方系统,错误码,错误描述,请求报文,批次号
+2026-11-18T08:12:33+08:00,HIS-ORDER-SUBMIT,HIS,ORA-12154,调用 HIS 订单提交接口时数据库连接超时，等待 30 秒后仍未获得连接；中间件日志提示 ORA-12154 TNS-12535 握手失败，请核对订单中间件与 HIS 数据库之间的网络连通性，以及 HIS 侧订单表相关会话数是否已达上限。,"{""order_type"":""OUTPATIENT"",""dept_code"":""0301"",""visit_seq"":""<SEQ>""}",ESB-20261118
+2026-11-19T09:03:11+08:00,HIS-ORDER-SUBMIT,HIS,ORA-12154,调用 HIS 订单提交接口时数据库连接超时，等待 30 秒后仍未获得连接；中间件日志提示 ORA-12154 TNS-12535 握手失败，请核对订单中间件与 HIS 数据库之间的网络连通性，以及 HIS 侧订单表相关会话数是否已达上限。,"{""order_type"":""OUTPATIENT"",""dept_code"":""0301"",""visit_seq"":""<SEQ>""}",ESB-20261119
+2026-11-20T14:47:02+08:00,HIS-ORDER-SUBMIT,HIS,ORA-12154,订单提交接口数据库连接超时，等待 30 秒后仍未获得连接。,"{""order_type"":""OUTPATIENT"",""dept_code"":""0301"",""visit_seq"":""<SEQ>""}",ESB-20261120
+2026-11-20T14:47:02+08:00,HIS-ORDER-SUBMIT,HIS,ORA-12154,订单提交接口数据库连接超时，等待 30 秒后仍未获得连接。,"{""order_type"":""OUTPATIENT"",""dept_code"":""0301"",""visit_seq"":""<SEQ>""}",ESB-20261120
+2026-11-20T15:20:41+08:00,LIS-REPORT-QUERY,LIS,,检验报告回传接口在接收端校验报文时发现缺少必填字段 reportType 与 submitDept，无法写入报告索引目录，请核对厂商回传报文模板版本。,"{""report_type"":""LAB"",""submit_dept"":""<DEPT>""}",ESB-20261120
+2026-11-20T16:02:19+08:00,LIS-REPORT-QUERY,LIS,HTTP_502,"Bad Gateway: upstream LIS report service returned an invalid response, trace id 8f21c0a4, retry after 3 attempts exhausted.","{""report_type"":""LAB""}",ESB-20261120
+2026-11-20T17:31:08+08:00,HIS-ORDER-SUBMIT,HIS,ORA-01017,订单提交接口返回 ORA-01017 用户名/口令无效，尝试重新绑定 HIS 服务账号后仍失败，请核对只读服务账号口令轮换记录。,"{""order_type"":""OUTPATIENT"",""dept_code"":""0301"",""visit_seq"":""<SEQ>""}",ESB-20261120
+2026-11-20T18:55:44+08:00,HIS-ORDER-SUBMIT,HIS,500,<html><head><title>502 Bad Gateway</title></head><body><h1>502 Bad Gateway</h1><p>nginx upstream timed out while reading response header</p><script>window.__trace='a71f0c93'</script></body></html>,"{""order_type"":""OUTPATIENT""}",ESB-20261120
+2026-11-20T17:05:00+08:00,HIS-ORDER-SUBMIT,HIS,ORA-12154,��产品，字节流损坏,"{""order_type"":""INPATIENT""}",ESB-20261120
+2026-11-20T17:40:26+08:00,LIS-REPORT-QUERY,LIS,ORA-00942,���鱨��ش��� �� �ַ������쳣�����̱��İ� GB18030 ���룬���˰� UTF-8 ����ʧ�ܡ�,"{""report_type"":""LAB""}",ESB-20261120
+2026-11-20T18:10:57+08:00,LIS-REPORT-QUERY,LIS,ORA-00942,该行缺了请求报文与批次号两列。

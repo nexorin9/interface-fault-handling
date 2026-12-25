@@ -1,0 +1,1 @@
+"""模型网关层：单一 ModelGateway（OpenAI-compatible），业务层不耦合厂商 SDK。"""

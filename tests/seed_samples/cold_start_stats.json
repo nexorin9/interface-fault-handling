@@ -1,0 +1,8 @@
+{
+  "rows": 200,
+  "seed": 8,
+  "missing_source_rows": 5,
+  "csv": "D:\\Agent-CFRS4\\projects\\round_124_20261123_203417\\interface-fault-handling\\tests\\seed_samples\\cold_start_tickets.csv",
+  "xlsx": "D:\\Agent-CFRS4\\projects\\round_124_20261123_203417\\interface-fault-handling\\tests\\seed_samples\\cold_start_tickets.xlsx",
+  "note": "冷启动样例为脱敏代表性样例（工单号/出处一律 TK-EXAMPLE 占位），不参与精度判定"
+}

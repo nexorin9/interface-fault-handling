@@ -1,0 +1,16 @@
+# 接口故障处置系统 · 运行依赖
+#
+# 任务 2 起启用桌面端令牌层与界面（PySide6）；令牌渲染本身只依赖标准库，
+# 没有 PySide6 时 load_tokens() / render_qss() 仍可用（字体族走平台兜底）。
+#
+# 任务 4/7/17/18 起以下依赖为运行必需：
+openpyxl>=3.1       # 文件投递 xlsx 读法（任务 4）
+requests>=2.31      # 正式接口拉取（任务 18）与 ITSM 出站客户端（任务 46）
+PyYAML>=6.0         # 错误码别名表 alias_table.yaml 装载（任务 7）
+jsonschema>=4.0     # 模型结构化输出 JSON Schema 强约束（任务 8/22）
+#
+# 按需安装（未装时对应 adapter 显式报 DEPENDENCY_MISSING，不影响其余形态）：
+# oracledb>=2.0     # Oracle 只读视图（任务 17，薄驱动无需 Instant Client）
+
+PySide6>=6.5
+pytest>=8.0

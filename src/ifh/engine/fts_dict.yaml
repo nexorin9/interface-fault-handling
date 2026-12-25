@@ -1,0 +1,182 @@
+# FTS5 中文检索词典与停用词（任务 34，人工维护 · 集中配置）
+#
+# 维护纪律：
+# - 词典词条注明来源（现场核对·ESB 错误文案脱敏抽样 / 厂商手册码段 / 院内接口目录）；
+#   无来源的词条不写入——装载器对缺来源条目抛 TokenizeError 拒载；
+# - 停用词只滤功能词，不滤业务词；扩词须记 progress.txt；
+# - 分词口径＝词典最长匹配 + 二元组兜底：未登录词与 GB18030 生僻字靠二元组不丢，
+#   登录词整词成 token 提升排序精度（两路同时进索引，子串检索与整词检索都可命中）。
+
+version: 1
+
+dictionary:
+  # —— 连接/网络族（来源：现场核对·ESB 错误文案脱敏抽样）——
+  - term: 连接超时
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 连接池
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 连接被拒
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 无空闲连接
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 握手失败
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 防火墙
+    source: 现场核对·ESB 组网络类工单脱敏抽样
+  - term: 白名单
+    source: 现场核对·ESB 组网络类工单脱敏抽样
+  - term: 网络不通
+    source: 现场核对·ESB 组网络类工单脱敏抽样
+  - term: 监听器
+    source: 现场核对·ESB 组网络类工单脱敏抽样
+  - term: 监听
+    source: 现场核对·ESB 组网络类工单脱敏抽样
+  - term: 连接
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 超时
+    source: 现场核对·ESB 错误文案脱敏抽样
+
+  # —— 锁/事务族（来源：现场核对·ESB 错误文案脱敏抽样）——
+  - term: 锁等待
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 死锁
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 回滚
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 事务
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 长事务
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 占锁
+    source: 现场核对·ESB 错误文案脱敏抽样
+
+  # —— 会话/资源族（来源：现场核对·医保前置机回执脱敏抽样）——
+  - term: 会话已满
+    source: 现场核对·医保前置机回执脱敏抽样
+  - term: 会话数
+    source: 现场核对·医保前置机回执脱敏抽样
+  - term: 最大连接数
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 资源耗尽
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 耗尽
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 进程数
+    source: 现场核对·ESB 错误文案脱敏抽样
+
+  # —— 鉴权族（来源：现场核对·ESB 错误文案脱敏抽样）——
+  - term: 认证失败
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 凭据无效
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 用户名
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 口令
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 密码
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 凭据
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 口令轮换
+    source: 现场核对·ESB 组工单脱敏抽样
+  - term: 证书
+    source: 现场核对·医保前置机回执脱敏抽样
+
+  # —— 报文/校验族（来源：现场核对·LIS 回传校验文案脱敏抽样）——
+  - term: 缺少必填字段
+    source: 现场核对·LIS 回传校验文案脱敏抽样
+  - term: 必填字段
+    source: 现场核对·LIS 回传校验文案脱敏抽样
+  - term: 报文校验
+    source: 现场核对·LIS 回传校验文案脱敏抽样
+  - term: 回传
+    source: 现场核对·LIS 回传校验文案脱敏抽样
+  - term: 校验失败
+    source: 现场核对·LIS 回传校验文案脱敏抽样
+  - term: 报文
+    source: 现场核对·LIS 回传校验文案脱敏抽样
+  - term: 字段
+    source: 现场核对·LIS 回传校验文案脱敏抽样
+  - term: 模板版本
+    source: 现场核对·LIS 厂商工单脱敏抽样
+
+  # —— 网关族（来源：现场核对·nginx 错误页脱敏抽样）——
+  - term: 网关超时
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 上游
+    source: 现场核对·nginx 错误页脱敏抽样
+  - term: 病历
+    source: 院内接口目录·EMR 文档提交
+  - term: 报告
+    source: 院内接口目录·LIS 报告查询
+  - term: 订单
+    source: 院内接口目录·HIS 订单提交
+  - term: 影像
+    source: 院内接口目录·RIS 影像上传
+  - term: 预约
+    source: 院内接口目录·预约平台
+  - term: 结算
+    source: 院内接口目录·医保结算上传
+  - term: 医保
+    source: 院内接口目录·医保结算上传
+  - term: 前置机
+    source: 现场核对·医保前置机回执脱敏抽样
+  - term: 接口
+    source: 院内接口目录
+  - term: 故障
+    source: 院内接口目录
+  - term: 错误码
+    source: 院内接口目录
+  - term: 回执
+    source: 现场核对·医保前置机回执脱敏抽样
+  - term: 写回
+    source: 院内工单流程
+  - term: 工单
+    source: 院内工单流程
+  - term: 幂等
+    source: 院内工单流程
+  - term: 分页
+    source: 现场核对·ESB 管理端接口脱敏抽样
+  - term: 重试
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 等待
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 提交
+    source: 院内接口目录
+  - term: 上传
+    source: 院内接口目录
+  - term: 查询
+    source: 院内接口目录
+  - term: 服务
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 数据库
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 中间件
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 批处理
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 凌晨
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 夜间
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 日结
+    source: 现场核对·ESB 错误文案脱敏抽样
+  - term: 演练
+    source: 现场核对·信息科演练记录脱敏抽样
+  - term: 健康检查
+    source: 现场核对·监控告警脱敏抽样
+  - term: 探针
+    source: 现场核对·监控告警脱敏抽样
+  - term: 心跳
+    source: 现场核对·监控告警脱敏抽样
+  - term: 维护窗口
+    source: 现场核对·信息科维护记录脱敏抽样
+  - term: 计划内
+    source: 现场核对·信息科维护记录脱敏抽样
+
+# 停用词（来源：现代汉语常用功能词表 + 现场核对·ESB 错误文案脱敏抽样）。
+# 只滤功能词；业务词一律不进停用词。
+stop_words:
+  words: [的, 了, 是, 在, 和, 与, 及, 或, 请, 吗, 呢, 啊, 吧, 被, 把, 让, 使, 对, 为,
+          我们, 你们, 他们, 一个, 一些]
+  source: 现代汉语常用功能词表 + 现场核对·ESB 错误文案脱敏抽样

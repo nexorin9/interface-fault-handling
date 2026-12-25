@@ -1,0 +1,156 @@
+# 错误码别名表（人工维护 · 任务 7）
+#
+# 维护纪律：
+# - 每条别名必须注明来源厂商与来源说明（厂商手册码段 / 工单导出脱敏抽样 / 现场核对·ESB 组 / 院内约定）；
+#   **无来源的别名不写入**——装载器对缺来源条目直接抛 AliasTableError 拒载。
+# - 未知厂商码不猜、不覆盖原值：normalize 保留原码标 unknown_vendor，并自动进入
+#   待补清单（pending），由人工核对后补录进本表。
+# - raw_error_code 始终留存原始值，标准化结果单独成列（normalized_error_code）。
+# - 来源说明中的工单号一律脱敏占位（TK-EXAMPLE-xxxx）；真实手册版本号与工单号
+#   在院内接入后由维护人替换（本轮为院内维护格式样例）。
+#
+# 字段：raw（厂商原始码）/ normalized（院内标准化码）/ vendor（来源厂商）/ source（来源说明）
+
+version: 1
+maintainer: 信息科接口对接岗（别名维护）· ESB 组（视图码段核对）
+
+aliases:
+  - raw: ORA-12154
+    normalized: CONN_TIMEOUT
+    vendor: Oracle
+    source: 厂商手册·Oracle 错误码段（TNS 连接类）＋现场核对·ESB 组（工单导出脱敏抽样 TK-EXAMPLE-0101）
+  - raw: ORA-12535
+    normalized: CONN_TIMEOUT
+    vendor: Oracle
+    source: 院内约定·连接超时族（ORA-12154/ORA-12535 同标）＋现场核对·ESB 组
+  - raw: ORA-01581
+    normalized: DEADLOCK
+    vendor: Oracle
+    source: 厂商手册·Oracle 错误码段（回滚/锁类）＋工单导出脱敏抽样 TK-EXAMPLE-0102
+  - raw: ORA-01017
+    normalized: INVALID_CREDENTIAL
+    vendor: Oracle
+    source: 厂商手册·Oracle 错误码段（认证类）＋现场核对·ESB 组（口令轮换工单抽样 TK-EXAMPLE-0103）
+  - raw: ORA-00020
+    normalized: SESSION_LIMIT_EXCEEDED
+    vendor: Oracle
+    source: 厂商手册·Oracle 错误码段（进程/会话资源类）＋工单导出脱敏抽样 TK-EXAMPLE-0104
+  - raw: ORA-00060
+    normalized: LOCK_WAIT_TIMEOUT
+    vendor: Oracle
+    source: 院内约定·锁等待族（ORA-00060 死锁等待归入锁等待）＋现场核对·ESB 组
+  - raw: HTTP_502
+    normalized: BAD_GATEWAY
+    vendor: 通用（HTTP 网关）
+    source: 院内约定·HTTP 网关族＋nginx 错误页脱敏抽样
+  - raw: HTTP_504
+    normalized: GATEWAY_TIMEOUT
+    vendor: 通用（HTTP 网关）
+    source: 院内约定·HTTP 网关族＋nginx 错误页脱敏抽样
+  - raw: SQLTimeoutException
+    normalized: CONN_TIMEOUT
+    vendor: JDBC 驱动
+    source: 厂商手册·驱动异常码段＋工单导出脱敏抽样 TK-EXAMPLE-0105
+  - raw: SocketTimeoutException
+    normalized: CONN_TIMEOUT
+    vendor: JDBC 驱动
+    source: 厂商手册·驱动异常码段＋工单导出脱敏抽样 TK-EXAMPLE-0105
+  - raw: V-1001
+    normalized: FIELD_MISSING
+    vendor: LIS 厂商（报告回传）
+    source: 厂商手册·LIS 报文模板错误码 V-1xxx 族＋现场核对（工单导出脱敏抽样 TK-EXAMPLE-0106）
+  - raw: E502
+    normalized: BAD_GATEWAY
+    vendor: EMR 网关厂商
+    source: 厂商手册·EMR 网关厂商码 E5xx 族＋现场核对·ESB 组
+  - raw: AUTH-401
+    normalized: INVALID_CREDENTIAL
+    vendor: 医保前置机厂商
+    source: 厂商手册·前置机鉴权码 AUTH-4xx 族＋现场核对（工单导出脱敏抽样 TK-EXAMPLE-0107）
+  - raw: POOL-01
+    normalized: CONN_POOL_EXHAUSTED
+    vendor: 影像上传厂商（RIS）
+    source: 厂商手册·影像上传厂商码 POOL 族＋现场核对·ESB 组
+  - raw: LW-TIMEOUT
+    normalized: LOCK_WAIT_TIMEOUT
+    vendor: LIS 厂商（报告索引）
+    source: 厂商手册·LIS 锁等待厂商码＋工单导出脱敏抽样 TK-EXAMPLE-0108
+  - raw: MED-SESS-FULL
+    normalized: SESSION_LIMIT_EXCEEDED
+    vendor: 医保前置机厂商
+    source: 厂商手册·前置机会话资源码＋现场核对（工单导出脱敏抽样 TK-EXAMPLE-0109）
+  - raw: GW-TIMEOUT
+    normalized: GATEWAY_TIMEOUT
+    vendor: 预约平台厂商
+    source: 厂商手册·预约平台网关厂商码＋工单导出脱敏抽样 TK-EXAMPLE-0110
+
+# 无错误码时由文案派生标准化码的词法表（顺序即优先级：特指族在前，泛化超时族在后）。
+# 每条同样注明来源；任务 24 的跨措辞词法基线在此之上扩展句式模板。
+derived_keywords:
+  - keyword: 连接池
+    normalized: CONN_POOL_EXHAUSTED
+    source: 现场核对·ESB 错误文案脱敏抽样（连接池耗尽类）
+  - keyword: 无空闲连接
+    normalized: CONN_POOL_EXHAUSTED
+    source: 现场核对·ESB 错误文案脱敏抽样（连接池类）
+  - keyword: 锁等待
+    normalized: LOCK_WAIT_TIMEOUT
+    source: 现场核对·ESB 错误文案脱敏抽样（锁等待类）
+  - keyword: 死锁
+    normalized: DEADLOCK
+    source: 现场核对·ESB 错误文案脱敏抽样（死锁类）
+  - keyword: 会话已满
+    normalized: SESSION_LIMIT_EXCEEDED
+    source: 现场核对·医保前置机回执脱敏抽样（会话资源类）
+  - keyword: 会话数达到上限
+    normalized: SESSION_LIMIT_EXCEEDED
+    source: 现场核对·ESB 错误文案脱敏抽样（会话类）
+  - keyword: 最大连接数
+    normalized: SESSION_LIMIT_EXCEEDED
+    source: 现场核对·ESB 错误文案脱敏抽样（会话类）
+  - keyword: 认证失败
+    normalized: INVALID_CREDENTIAL
+    source: 现场核对·ESB 错误文案脱敏抽样（鉴权类）
+  - keyword: 凭据无效
+    normalized: INVALID_CREDENTIAL
+    source: 现场核对·ESB 错误文案脱敏抽样（鉴权类）
+  - keyword: 用户名/口令无效
+    normalized: INVALID_CREDENTIAL
+    source: 现场核对·ESB 错误文案脱敏抽样（鉴权类）
+  - keyword: 缺少必填字段
+    normalized: FIELD_MISSING
+    source: 现场核对·LIS 回传校验文案脱敏抽样（报文类）
+  - keyword: 报文校验未过
+    normalized: FIELD_MISSING
+    source: 现场核对·LIS 回传校验文案脱敏抽样（报文类）
+  - keyword: 回传校验失败
+    normalized: FIELD_MISSING
+    source: 现场核对·LIS 回传校验文案脱敏抽样（报文类）
+  - keyword: 缺字段
+    normalized: FIELD_MISSING
+    source: 现场核对·LIS 回传校验文案脱敏抽样（报文类）
+  - keyword: bad gateway
+    normalized: BAD_GATEWAY
+    source: 现场核对·nginx 错误页脱敏抽样（网关类）
+  - keyword: 网关超时
+    normalized: GATEWAY_TIMEOUT
+    source: 现场核对·ESB 错误文案脱敏抽样（网关类）
+  - keyword: gateway time-out
+    normalized: GATEWAY_TIMEOUT
+    source: 现场核对·nginx 错误页脱敏抽样（网关类）
+  - keyword: 上游响应超时
+    normalized: GATEWAY_TIMEOUT
+    source: 现场核对·ESB 错误文案脱敏抽样（网关类）
+  - keyword: 连接超时
+    normalized: CONN_TIMEOUT
+    source: 现场核对·ESB 错误文案脱敏抽样（连接超时类，泛化词放最后避免抢占特指族）
+  - keyword: timed out
+    normalized: CONN_TIMEOUT
+    source: 现场核对·驱动异常文案脱敏抽样（连接超时类）
+  - keyword: 握手失败
+    normalized: CONN_TIMEOUT
+    source: 现场核对·ESB 错误文案脱敏抽样（TNS 握手类）
+
+# 待补清单：未知厂商码由 normalize 自动登记（进程内计数），人工核对后补录进上方 aliases。
+# dump_pending_aliases() 可落盘供维护人审阅；本文件本身不写入未核对条目。
+pending: []

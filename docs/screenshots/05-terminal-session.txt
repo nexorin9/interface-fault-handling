@@ -1,0 +1,23 @@
+$ 接口故障处置系统 · 终端会话真跑捕获（collect → search → run-summary）
+========================================================================
+
+$ python -m ifh.cli collect --source D:\Agent-CFRS4\projects\round_124_20261123_203417\interface-fault-handling\tests\samples\drop_normal_8rows.csv --out D:\Agent-CFRS4\projects\round_124_20261123_203417\interface-fault-handling\out\capture
+采集条数 8 · 失败行 0 · 去重 0 · 耗时 0.027s
+[exit code: 0]
+
+$ python -m ifh.cli search --facts D:\Agent-CFRS4\projects\round_124_20261123_203417\interface-fault-handling\out\capture\fault_facts.jsonl --out D:\Agent-CFRS4\projects\round_124_20261123_203417\interface-fault-handling\out\capture --keyword 连接超时 --top-k 3
+命中先例 3 · 依据卡 2 · 耗时 0.006s
+[exit code: 0]
+
+$ python -m ifh.cli run-summary --source D:\Agent-CFRS4\projects\round_124_20261123_203417\interface-fault-handling\tests\samples\drop_normal_8rows.csv --out D:\Agent-CFRS4\projects\round_124_20261123_203417\interface-fault-handling\out\capture
+运行摘要（2026-12-21T20:50:22.034593+08:00）
+------------------------------------------------
+  collect      条数      8 · 失败    0 · 耗时     77 ms
+  search       条数      0 · 失败    0 · 耗时     45 ms
+------------------------------------------------
+  合计         条数      8 · 失败    0 · 耗时    122 ms
+[exit code: 0]
+
+========================================================================
+说明：以上为真实命令输出（脱敏样例数据），非设计稿。命中先例为 0 或 N 取决于
+样例语料；search 无先例时显示「首次出现 · 无先例」（R2 拒判，不套旧结论）。
